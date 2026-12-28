@@ -67,7 +67,7 @@
           text chunking, and master audio stitching execute strictly within the sandboxed local process memory
           of the host Android operating system. No user text, speech output, voice selection, or telemetry data
           is collected, stored, or transmitted over any external network. The app contains no analytics SDK,
-          no advertising framework, and no crash-reporting beacon.
+          no advertising framework. From version 1.0.1 the only exception is an optional crash report (see section 3).
         </div>
 
         <h3>1 · Threat model & data flow</h3>
@@ -100,8 +100,10 @@
 
         <h3>3 · Telemetry, analytics & advertising</h3>
         <p>
-          Zero. No behavioral analytics SDKs, no advertising identifiers, no crash reporters with network
-          egress. The network interface is used for exactly one purpose: user-initiated retrieval of neural
+          No behavioral analytics SDKs and no advertising identifiers. From version 1.0.1, if the app crashes,
+          a crash report (error type, stack trace, app and Android version, device model) is sent to Sentry,
+          our crash-reporting provider, so we can fix it. It never contains your text or audio, and you can
+          turn it off in Settings &gt; Guides &amp; Legal &gt; Crash Reports. Otherwise the network interface is used for user-initiated retrieval of neural
           voice model weights from the Voice Hub. Once a model is cached locally, the radio stays idle during
           all synthesis — airplane mode is fully supported and functionally identical.
         </p>
